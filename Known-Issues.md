@@ -1,5 +1,6 @@
-Modify docx file with rubyzip
-=============================
+## Modify docx file with rubyzip
+================================
+
 
 ```ruby
 buffer = Zip::ZipOutputStream.write_buffer do |out|
