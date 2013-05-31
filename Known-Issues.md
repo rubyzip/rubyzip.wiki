@@ -1,5 +1,7 @@
 ## Modify docx file with rubyzip
 
+Use `write_buffer` instead `open`. Thanks to @jondruse
+
 ```ruby
 buffer = Zip::ZipOutputStream.write_buffer do |out|
   @zip_file.entries.each do |e|
