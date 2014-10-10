@@ -6,9 +6,9 @@
 
 The zip format stores filenames as sequence of bytes – it’s up to the zip handling tool how to interpret the names. Most modern OS use UTF-8 for filename encoding. However, Windows traditionally doesn’t (at least for contents of zip archives).
 
-So, if you create a zip archive containing a file named `ä.txt` on Mac OS or Linux and then extract this archive on Windows (using Windows’ native support for “compressed folders”, not an external tool like WinZip), it will produce a file named something like `├ñ.txt` (the exact name depends on the current codepage).
+So, if you create a zip archive containing a file named `ä.txt` on Mac OS or Linux and then extract this archive on Windows (using Windows’ native support for “compressed folders”, not an external tool like WinZip), it will produce a file named something like `├ñ.txt` (the exact name depends on the current codepage). Microsoft has released [a hotfix for Windows 7](http://support.microsoft.com/kb/2704299) that is intended to fix this bug, but few computers with Windows 7 will actually have that hotfix installed.
 
-Recent versions of WinZip (I tested with v17.5) seem to handle those filenames correct, though. (This probably is also true for other tools, like 7-Zip, WinRar etc., but I did not test any of those.)
+Recent versions of WinZip (I tested with v17.5) and 7-zip (tested with 9.20) seem to handle those filenames correct, though. (This probably is also true for other tools, like WinRar etc., but I did not test any of those.)
 
 ### Unicode filenames and the general purpose flags field 
 
