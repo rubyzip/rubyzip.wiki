@@ -1,4 +1,4 @@
-*Note: This reflects my current understanding of this issue and my be incorrect or incomplete – feel free to improve!*
+*Note: This reflects my current understanding of this issue and may be incorrect or incomplete – feel free to improve!*
 
 **TL;DR:** Avoid non-ascii filenames inside zip archives if possible, especially if working cross-platform.
 
