@@ -16,7 +16,7 @@ Recent versions of the zip format specification support unicode filenames explic
 > Names must be encoded in UTF-8, and the 11th bit in the general purpose flags field (2 bytes at offset 6) must be set.
 [–Source](http://sourceforge.net/p/sevenzip/bugs/620/#441a)
 
-Since [317fdd0](https://github.com/rubyzip/rubyzip/commit/317fdd0d046bbcc7e251b8dce7cf90c425791747), which was released at [v1.2.1](https://github.com/rubyzip/rubyzip/releases/tag/v1.2.1), you can tell RubyZip to set this flag for unicode filenames with `Zip.unicode_names = true`. This makes it possible to extract files with non-ascii filenames on Windows 8 without any external tools. Unfortunately, this does not work for older versions (Windows 7, Windows Vista, Windows XP) – they just seem to ignore this flag.
+Since [317fdd0](https://github.com/rubyzip/rubyzip/commit/317fdd0d046bbcc7e251b8dce7cf90c425791747), which was released at [v1.0.0.beta1](https://github.com/rubyzip/rubyzip/releases/tag/v1.0.0.beta1), you can tell RubyZip to set this flag for unicode filenames with `Zip.unicode_names = true`. This makes it possible to extract files with non-ascii filenames on Windows 8 without any external tools. Unfortunately, this does not work for older versions (Windows 7, Windows Vista, Windows XP) – they just seem to ignore this flag.
 
 
 ### Summary
