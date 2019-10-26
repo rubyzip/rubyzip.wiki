@@ -1,1 +1,1 @@
-Welcome to the rubyzip wiki!
+Welcome to the wiki!
