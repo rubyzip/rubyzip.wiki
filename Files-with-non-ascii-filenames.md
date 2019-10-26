@@ -21,4 +21,4 @@ Since [317fdd0](https://github.com/rubyzip/rubyzip/commit/317fdd0d046bbcc7e251b8
 
 ### Summary
 
-Avoid non-ascii filenames in zip archives, if possible. If you really must use them, and you’re creating the archives on Mac OS X or Linux with a recent RubyZip version, do set `Zip.unicode_names = true`. Extracting those archives will work correctly on Mac OS X, Linux and Windows 8. It will not work on older versions of Windows, unless an external tool like WinZip is used.
+Avoid non-ascii filenames in zip archives, if possible. If you really must use them, and you’re creating the archives on Mac OS X or Linux with a recent RubyZip version, do set `Zip.unicode_names = false`. Extracting those archives will work correctly on Mac OS X, Linux and Windows 8. It will not work on older versions of Windows, unless an external tool like WinZip is used.
