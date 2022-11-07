@@ -10,6 +10,17 @@ There are a number of places where the API has changed between version 2.x and 3
 
 Most changes are due to methods now using named parameters.
 
+#### ::new
+
+No changes in functionality, but now uses named parameters for readability:
+
+```diff
+-    def initialize(path_or_io, create = false, buffer = false, options = {})
++    def initialize(path_or_io, create: false, buffer: false, **options)
+```
+
+In general, use of `File::new` is discouraged; favour `::open` and `::open_buffer` if possible.
+
 #### ::add_buffer
 
 This method has been removed. Please use `::open_buffer` instead.
