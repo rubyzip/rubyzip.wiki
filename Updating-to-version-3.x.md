@@ -38,6 +38,15 @@ No changes in functionality, but now uses named parameters for readability:
 +      def open(file_name, create: false, **options)
 ```
 
+#### ::split
+
+No changes in functionality, but now uses named parameters for readability:
+
+```diff
+-    def split(zip_file_name, segment_size = MAX_SEGMENT_SIZE, delete_zip_file = true, partial_zip_file_name = nil)
++    def split(zip_file_name, segment_size: MAX_SEGMENT_SIZE, delete_original: true, partial_zip_file_name: nil)
+```
+
 ### Zip::Entry
 
 
