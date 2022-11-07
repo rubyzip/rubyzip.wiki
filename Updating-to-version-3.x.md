@@ -29,6 +29,15 @@ This method has been removed. Please use `::open_buffer` instead.
 
 This is a new method. Use this to count the number of entries in an archive without reading in the whole central directory, or stepping through all the entries with `InputStream`.
 
+#### ::open
+
+No changes in functionality, but now uses named parameters for readability:
+
+```diff
+-      def open(file_name, create = false, options = {})
++      def open(file_name, create: false, **options)
+```
+
 ### Zip::Entry
 
 
