@@ -73,6 +73,28 @@ No changes in functionality, but now uses named parameters for readability:
 
 ### Zip::Entry
 
+#### ::new
+
+No changes in functionality, but now uses named parameters for readability:
+
+```diff
+-    def initialize(*args)
++    def initialize(
++      zipfile = '', name = '',
++      comment: '', size: 0, compressed_size: 0, crc: 0,
++      compression_method: DEFLATED,
++      compression_level: ::Zip.default_compression,
++      time: ::Zip::DOSTime.now, extra: ::Zip::ExtraField.new
++    )
+```
+
+#### #mtime=
+
+New method. A new alias of `#time=`
+
+#### #zip64?
+
+New method. A cleaner way to detect an `Entry` that has ZIP64 extensions present.
 
 ### Zip::InputStream
 
