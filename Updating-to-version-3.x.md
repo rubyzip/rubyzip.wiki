@@ -47,6 +47,21 @@ No changes in functionality, but now uses named parameters for readability:
 +    def split(zip_file_name, segment_size: MAX_SEGMENT_SIZE, delete_original: true, partial_zip_file_name: nil)
 ```
 
+#### #get_output_stream
+
+No changes in functionality, but now uses named parameters for readability:
+
+```diff
+-    def get_output_stream(entry, permission_int = nil, comment = nil,
+-                          extra = nil, compressed_size = nil, crc = nil,
+-                          compression_method = nil, compression_level = nil,
+-                          size = nil, time = nil, &a_proc)
++    def get_output_stream(entry, permissions: nil, comment: nil,
++                          extra: nil, compressed_size: nil, crc: nil,
++                          compression_method: nil, compression_level: nil,
++                          size: nil, time: nil, &a_proc)
+```
+
 ### Zip::Entry
 
 
