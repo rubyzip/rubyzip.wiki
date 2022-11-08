@@ -38,6 +38,15 @@ No changes in functionality, but now uses named parameters for readability:
 +      def open(file_name, create: false, **options)
 ```
 
+#### ::open_buffer
+
+Don't assume that opening a buffer is to create a new archive in it. Also now uses named parameters for readability:
+
+```diff
+-      def open_buffer(io, **options)
++      def open_buffer(io = ::StringIO.new, create: false, **options)
+```
+
 #### ::split
 
 No changes in functionality, but now uses named parameters for readability:
