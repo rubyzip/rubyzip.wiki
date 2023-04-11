@@ -106,3 +106,5 @@ New method. A cleaner way to detect an `Entry` that has ZIP64 extensions present
 This method now returns the empty string `''` if it is passed zero for `number_of_bytes`.
 
 ### Zip::OutputStream
+
+No changes.
