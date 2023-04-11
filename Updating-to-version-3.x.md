@@ -107,4 +107,29 @@ This method now returns the empty string `''` if it is passed zero for `number_o
 
 ### Zip::OutputStream
 
-No changes.
+#### ::new
+
+No changes in functionality, but now uses named parameters for readability:
+
+```diff
+-    def initialize(file_name, stream = false, encrypter = nil)
++    def initialize(file_name, stream: false, encrypter: nil)
+```
+
+#### ::open
+
+No changes in functionality, but now uses named parameters for readability:
+
+```diff
+-      def open(file_name, encrypter = nil)
++      def open(file_name, encrypter: nil)
+```
+
+#### ::write_buffer
+
+No changes in functionality, but now uses named parameters for readability:
+
+```diff
+-      def write_buffer(io = ::StringIO.new(''), encrypter = nil)
++      def write_buffer(io = ::StringIO.new(''), encrypter: nil)
+```
