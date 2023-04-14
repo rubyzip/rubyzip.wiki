@@ -59,6 +59,58 @@ No changes in functionality, but now uses named parameters for readability:
 +    def split(zip_file_name, segment_size: MAX_SEGMENT_SIZE, delete_original: true, partial_zip_file_name: nil)
 ```
 
+#### #extract
+
+_Major Update!_
+
+This method now forces extraction into the _current working directory_ unless this is overridden by supplying a different directory via `destination_directory`.
+
+```diff
+-    def extract(entry, dest_path, &block)
++    def extract(entry, entry_path = nil, destination_directory: '.', &block)
+```
+
+This effectively splits the final location of an extracted entry into two parts:
+* the base directory (controlled by `destination_directory` and `.` by default); and
+* the entry path (controlled by `entry_path` and the entry's name by default).
+
+So, if the current working directory is `/tmp`, then the following holds for various combinations of entry name and the parameters supplied to `#extract`:
+| entry name    | `entry_path` | `destination_directory` | resulting path |
+|---------------|--------------|-------------------------|----------------|
+| `foo/bar.txt` | `<not set>`  | `<not set>`             | `/tmp/foo/bar.txt` |
+| `foo/bar.txt` | `<not set>`  | `/home/me/work`         | `/home/me/work/foo/bar.txt` |
+| `foo/bar.txt` | `<not set>`  | `files`                 | `/tmp/files/foo/bar.txt` |
+| `foo/bar.txt` | `baz.txt`    | `<not set>`             | `/tmp/baz.txt` |
+| `foo/bar.txt` | `baz.txt`    | `/home/me/work`         | `/home/me/work/baz.txt` |
+| `foo/bar.txt` | `baz.txt`    | `files`                 | `/tmp/files/baz.txt` |
+| `../bar.txt`  | `<not set>`  | `<not set>`             | Extraction is skipped and a warning printed to `stderr` |
+| `../bar.txt`  | `<not set>`  | `/home/me/work`         | Extraction is skipped and a warning printed to `stderr` |
+| `../bar.txt`  | `<not set>`  | `files`                 | Extraction is skipped and a warning printed to `stderr` |
+| `../bar.txt`  | `baz.txt`    | `<not set>`             | `/tmp/baz.txt` |
+| `../bar.txt`  | `baz.txt`    | `/home/me/work`         | `/home/me/work/baz.txt` |
+| `../bar.txt`  | `baz.txt`    | `files`                 | `/tmp/files/baz.txt` |
+
+The rationale for this change is to mitigate against so called 'path traversal' hacks. For example, a Zip file may contain an entry called `../etc/passwd` in the hope that someone would unpack it in `/tmp` with raised privileges - without path traversal protection this would overwrite `/etc/passwd`.
+
+The combination of `destination_directory` and the entry name (possibly overridden/replaced by `entry_path`) is checked for safety before extraction.
+
+If previously you were doing something like this when using `Zip::File#extract`
+```ruby
+dest_dir = '\tmp\my_app'
+
+::Zip::File.open('zipfile.zip') do |zip|
+  zip.extract('known_entry.txt', "#{dest_dir}/known_entry.txt")
+end
+```
+then this will still work! But it can also now be written (and looks more readable) as
+```ruby
+dest_dir = '\tmp\my_app'
+
+::Zip::File.open('zipfile.zip') do |zip|
+  zip.extract('known_entry.txt', destination_directory: dest_dir)
+end
+```
+
 #### #get_output_stream
 
 No changes in functionality, but now uses named parameters for readability:
