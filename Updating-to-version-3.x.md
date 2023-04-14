@@ -143,6 +143,44 @@ No changes in functionality, but now uses named parameters for readability:
 +    )
 ```
 
+#### #extract
+
+_Major Update!_
+
+This method now forces extraction into the _current working directory_ unless this is overridden by supplying a different directory via `destination_directory`.
+
+```diff
+-    def extract(dest_path = nil, &block)
++    def extract(entry_path = @name, destination_directory: '.', &block)
+```
+
+This effectively splits the final location of an extracted entry into two parts:
+* the base directory (controlled by `destination_directory` and `.` by default); and
+* the entry path (controlled by `entry_path` and the entry's name by default).
+
+See File#extract for the details and rationale for this change.
+
+If previously you were doing something like this when using `Zip::Entry#extract`
+```ruby
+dest_dir = '\tmp\my_app'
+
+::Zip::File.open('zipfile.zip') do |zip|
+  zip.entries do |entry|
+    entry.extract(::File.join(dest_dir, entry.name))
+  end
+end
+```
+then this will still work! But it can also now be written (and looks more readable) as
+```ruby
+dest_dir = '\tmp\my_app'
+
+::Zip::File.open('zipfile.zip') do |zip|
+  zip.entries do |entry|
+    entry.extract(destination_directory: dest_dir)
+  end
+end
+```
+
 #### #mtime=
 
 New method. A new alias of `#time=`
