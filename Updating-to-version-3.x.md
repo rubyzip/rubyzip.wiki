@@ -158,7 +158,7 @@ This effectively splits the final location of an extracted entry into two parts:
 * the base directory (controlled by `destination_directory` and `.` by default); and
 * the entry path (controlled by `entry_path` and the entry's name by default).
 
-See File#extract for the details and rationale for this change.
+See [File#extract](https://github.com/rubyzip/rubyzip/wiki/Updating-to-version-3.x#extract), above, for the details and rationale for this change.
 
 If previously you were doing something like this when using `Zip::Entry#extract`
 ```ruby
