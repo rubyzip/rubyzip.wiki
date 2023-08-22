@@ -96,7 +96,7 @@ The combination of `destination_directory` and the entry name (possibly overridd
 
 If previously you were doing something like this when using `Zip::File#extract`
 ```ruby
-dest_dir = '\tmp\my_app'
+dest_dir = '/tmp/my_app'
 
 ::Zip::File.open('zipfile.zip') do |zip|
   zip.extract('known_entry.txt', "#{dest_dir}/known_entry.txt")
@@ -104,7 +104,7 @@ end
 ```
 then this will still work! But it can also now be written (and looks more readable) as
 ```ruby
-dest_dir = '\tmp\my_app'
+dest_dir = '/tmp/my_app'
 
 ::Zip::File.open('zipfile.zip') do |zip|
   zip.extract('known_entry.txt', destination_directory: dest_dir)
