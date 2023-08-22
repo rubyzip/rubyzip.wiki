@@ -162,7 +162,7 @@ See [File#extract](https://github.com/rubyzip/rubyzip/wiki/Updating-to-version-3
 
 If previously you were doing something like this when using `Zip::Entry#extract`
 ```ruby
-dest_dir = '\tmp\my_app'
+dest_dir = '/tmp/my_app'
 
 ::Zip::File.open('zipfile.zip') do |zip|
   zip.entries do |entry|
@@ -172,7 +172,7 @@ end
 ```
 then this will still work! But it can also now be written (and looks more readable) as
 ```ruby
-dest_dir = '\tmp\my_app'
+dest_dir = '/tmp/my_app'
 
 ::Zip::File.open('zipfile.zip') do |zip|
   zip.entries do |entry|
