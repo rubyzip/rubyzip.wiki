@@ -191,6 +191,15 @@ New method. A cleaner way to detect an `Entry` that has ZIP64 extensions present
 
 ### Zip::InputStream
 
+#### ::new
+
+No changes in functionality, but now uses named parameters for readability:
+
+```diff
+-    def initialize(context, offset = 0, decrypter = nil)
++    def initialize(context, offset: 0, decrypter: nil)
+```
+
 #### #read
 
 This method now returns the empty string `''` if it is passed zero for `number_of_bytes`.
