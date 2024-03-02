@@ -2,6 +2,8 @@
 
 ⚠️ _Version 3.x requires **at least Ruby 3.0**._ ⚠️
 
+⚠️ _From version 3.x onwards, all RubyZip source files declare_ `frozen_string_literal: true`. ⚠️
+
 ## RubyZip options changes
 
 ⚠️ _Please read this list in full as all of these points affects the operation, or behaviour, of the whole library in some way._ ⚠️
