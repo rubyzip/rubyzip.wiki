@@ -1,9 +1,18 @@
 ## General points to note
 
-⚠️ **Please read this list in full as all of these points affects the operation, or behaviour, of the whole library in some way.** ⚠️
+⚠️ _Version 3.x requires **at least Ruby 3.0**._ ⚠️
 
-* Version 3.x requires **at least Ruby 3.0**.
+## RubyZip options changes
+
+⚠️ _Please read this list in full as all of these points affects the operation, or behaviour, of the whole library in some way._ ⚠️
+
+There are a few options whose defaults have changed:
+
 * Zip64 extensions support is **turned on by default**. This should not affect reading files at all, but if you really need to ensure that Zip64 extensions are not used (say, because you need to support a really old version of ZIP) then you can turn them off. See the Configuration section of the README for details of this.
+
+* `Zip::File#restore_times` is now **set to `true` by default**. This means that when files are extracted from a ZIP archive, RubyZip will try to restore the timestamps to those stored within the archive.
+
+* `Zip::File#restore_permissions` is now **set to `true` by default**. This means that when files are extracted from a ZIP archive, RubyZip will try to restore the read, write and execute permissions to those stored within the archive.
 
 ## API changes
 
