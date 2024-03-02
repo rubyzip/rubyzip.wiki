@@ -2,7 +2,7 @@
 
 ⚠️ **Please read this list in full as all of these points affects the operation, or behaviour, of the whole library in some way.** ⚠️
 
-* Version 3.x requires **at least ruby 2.5**.
+* Version 3.x requires **at least Ruby 3.0**.
 * Zip64 extensions support is **turned on by default**. This should not affect reading files at all, but if you really need to ensure that Zip64 extensions are not used (say, because you need to support a really old version of ZIP) then you can turn them off. See the Configuration section of the README for details of this.
 
 ## API changes
