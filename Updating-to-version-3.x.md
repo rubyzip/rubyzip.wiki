@@ -217,6 +217,10 @@ This method now returns the empty string `''` if it is passed zero for `number_o
 
 New method. This returns the uncompressed size of the current entry in bytes, or `nil` if there is no current entry.
 
+#### #open_buffer
+
+This method was deprecated in RubyZip version 2.3 and has been removed in version 3.0.
+
 ### Zip::OutputStream
 
 #### ::new
