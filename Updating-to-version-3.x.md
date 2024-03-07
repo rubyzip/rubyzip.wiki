@@ -30,7 +30,11 @@ No changes in functionality, but now uses named parameters for readability:
 
 ```diff
 -    def initialize(path_or_io, create = false, buffer = false, options = {})
-+    def initialize(path_or_io, create: false, buffer: false, **options)
++    def initialize(path_or_io, create: false, buffer: false,
++                   restore_ownership: DEFAULT_RESTORE_OPTIONS[:restore_ownership],
++                   restore_permissions: DEFAULT_RESTORE_OPTIONS[:restore_permissions],
++                   restore_times: DEFAULT_RESTORE_OPTIONS[:restore_times],
++                   compression_level: ::Zip.default_compression)
 ```
 
 In general, use of `File::new` is discouraged; favour `::open` and `::open_buffer` if possible.
@@ -49,16 +53,24 @@ No changes in functionality, but now uses named parameters for readability:
 
 ```diff
 -      def open(file_name, create = false, options = {})
-+      def open(file_name, create: false, **options)
++      def open(file_name, create: false,
++               restore_ownership: DEFAULT_RESTORE_OPTIONS[:restore_ownership],
++               restore_permissions: DEFAULT_RESTORE_OPTIONS[:restore_permissions],
++               restore_times: DEFAULT_RESTORE_OPTIONS[:restore_times],
++               compression_level: ::Zip.default_compression)
 ```
 
 #### ::open_buffer
 
-Don't assume that opening a buffer is to create a new archive in it. Also now uses named parameters for readability:
+No longer assumes that opening a buffer is to create a new archive in it. Also now uses named parameters for readability:
 
 ```diff
 -      def open_buffer(io, **options)
-+      def open_buffer(io = ::StringIO.new, create: false, **options)
++      def open_buffer(io = ::StringIO.new, create: false,
++                      restore_ownership: DEFAULT_RESTORE_OPTIONS[:restore_ownership],
++                      restore_permissions: DEFAULT_RESTORE_OPTIONS[:restore_permissions],
++                      restore_times: DEFAULT_RESTORE_OPTIONS[:restore_times],
++                      compression_level: ::Zip.default_compression)
 ```
 
 #### ::split
