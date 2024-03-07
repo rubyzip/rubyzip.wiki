@@ -272,3 +272,9 @@ No changes in functionality, but now uses named parameters for readability:
 -      def write_buffer(io = ::StringIO.new(''), encrypter = nil)
 +      def write_buffer(io = ::StringIO.new(''), encrypter: nil)
 ```
+
+### Zip::DOSTime
+
+#### #dos_equals
+
+This method has been removed. Please use `#==` instead.
