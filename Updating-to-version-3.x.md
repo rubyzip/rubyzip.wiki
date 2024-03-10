@@ -20,6 +20,7 @@ There are a few options whose defaults have changed:
 
 In the next section we list the major API changes in version 3. To help you migrate we have done two things:
 * Wherever possible we have made the methods listed below compatible with both the 2.x API and 3.x API.
+  * `File#extract` and `Entry#extract` are notable exceptions. See their descriptions below for details.
 * We have added configurable warnings to tell you where you are using version 2 API calls. Please note that this is as comprehensive as possible, but may not catch everything.
 
 ### Suggested migration path
@@ -113,6 +114,8 @@ This method now forces extraction into the _current working directory_ unless th
 +    def extract(entry, entry_path = nil, destination_directory: '.', &block)
 ```
 
+⚠️ _In Rubyzip 2.4, use `File#extract_v3` for the version 3.x API._
+
 This effectively splits the final location of an extracted entry into two parts:
 * the base directory (controlled by `destination_directory` and `.` by default); and
 * the entry path (controlled by `entry_path` and the entry's name by default).
@@ -196,6 +199,8 @@ This method now forces extraction into the _current working directory_ unless th
 -    def extract(dest_path = nil, &block)
 +    def extract(entry_path = @name, destination_directory: '.', &block)
 ```
+
+⚠️ _In Rubyzip 2.4, use `Entry#extract_v3` for the version 3.x API._
 
 This effectively splits the final location of an extracted entry into two parts:
 * the base directory (controlled by `destination_directory` and `.` by default); and
