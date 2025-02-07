@@ -26,7 +26,7 @@ In the next section we list the major API changes in version 3. To help you migr
 ### Suggested migration path
 
 1. Run your tests and satisfy yourself that everything is working as expected before going any further. (I know _you_ know to do this, but this is a reminder for everyone else.)
-1. Update your dependencies to use version 2.4 of the Rubyzip gem (_coming soon!_).
+1. Update your dependencies to use version 2.4 of the Rubyzip gem (_out now!_).
 1. Run your tests - everything should still work as expected at this stage.
 1. Run your tests with `--enable-frozen-string-literal` set - everything should still work as expected at this stage.
 1. Run your tests with the environment variable `RUBYZIP_V3_API_WARN` set. E.g.:
@@ -35,7 +35,7 @@ In the next section we list the major API changes in version 3. To help you migr
    ```
    You should see warnings where you need to make changes, and if you are using an old version of Ruby.
 1. Make the required changes so that the messages disappear, or are at least minimised. See the next section for the details of the changes.
-1. Update your dependencies to use version 3.0 of the Rubyzip gem (_coming soon!_).
+1. Update your dependencies to use version 3.0.0.rc1 of the Rubyzip gem (_ version 3.0.0 coming soon!_).
 1. Run your tests and check everything still works.
 
 ## API changes
