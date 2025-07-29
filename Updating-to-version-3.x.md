@@ -16,7 +16,7 @@ There are a few options whose defaults have changed:
 
 * `Zip::File#restore_permissions` is now **set to `true` by default**. This means that when files are extracted from a ZIP archive, RubyZip will try to restore the read, write and execute permissions to those stored within the archive.
 
-## Help with migrating to Rubyzip 3.x
+## Help with migrating to Rubyzip 3.0.0
 
 In the next section we list the major API changes in version 3. To help you migrate we have done two things:
 * Wherever possible we have made the methods listed below compatible with both the 2.x API and 3.x API.
@@ -35,7 +35,7 @@ In the next section we list the major API changes in version 3. To help you migr
    ```
    You should see warnings where you need to make changes, and if you are using an old version of Ruby.
 1. Make the required changes so that the messages disappear, or are at least minimised. See the next section for the details of the changes.
-1. Update your dependencies to use version 3.0.0.rc1 of the Rubyzip gem (_ version 3.0.0 coming soon!_).
+1. Update your dependencies to use version 3.0.0 of the Rubyzip gem (_version 3.0.0 is out now!_).
 1. Run your tests and check everything still works.
 
 ## API changes
